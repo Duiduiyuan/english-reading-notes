@@ -1,0 +1,35 @@
+{
+  "paragraphs": [
+    {
+      "text": "We set off for the park before sunrise. In spite of the rain, we could hear birds in the trees.",
+      "translation": "日出前，我们出发前往公园。尽管下着雨，我们还是能听到树上的鸟叫声。",
+      "notes": [
+        {"phrase": "set off", "note": "set off 出发"},
+        {"phrase": "In spite of", "note": "in spite of ... 尽管……"}
+      ]
+    },
+    {
+      "text": "We admired a heron's silver-gray plumage as it stood motionless by the pond.",
+      "translation": "一只苍鹭一动不动地站在池塘边，我们欣赏着它银灰色的羽毛。",
+      "notes": [
+        {"phrase": "plumage", "note": "羽毛"}
+      ]
+    },
+    {
+      "text": "The more quietly we waited, the closer the birds came.",
+      "translation": "我们等候时越安静，鸟儿就靠得越近。",
+      "notes": [
+        {"phrase": "The more quietly we waited, the closer the birds came", "note": "the more ..., the closer ... 越……，就靠得越近"}
+      ]
+    },
+    {
+      "text": "On the way home, we came across a flock of starlings in the meadow.",
+      "translation": "回家的路上，我们在草地上碰巧遇见了一群椋鸟。",
+      "notes": [
+        {"phrase": "came across", "note": "come across 偶然遇见"},
+        {"phrase": "a flock of", "note": "a flock of 一群"},
+        {"phrase": "starlings", "note": "starling 椋鸟"}
+      ]
+    }
+  ]
+}
