@@ -1,74 +1,90 @@
 # 通用英语文章精读笔记 / English Reading Notes
 
+把英文文章或截图交给 AI，生成带原文划线、语境短注和逐段中文译文的精读笔记。读原文时就能看懂值得记的搭配、短语动词和句型。
+
 [English](#english)
 
-将英文文章文本或图片制作成 A4 双语精读笔记。每段附中文翻译，在原文下标注值得学习的固定搭配、短语动词、固定句式和生词。支持 1—7 号配色。
+## 怎么用
 
-语言识别、翻译和选词由支持 Skills 的 AI 工具完成；Python 脚本负责精确排版和 PNG 导出，不能单独识别文章图片或自动生成翻译。
+粘贴英文文章或上传截图，再发一句：
 
-## 示例 / Example
+```text
+用 english-reading-notes 精读这篇文章，选 4 号样式。
+```
 
-<img src="examples/preview.png" width="680" alt="原创观鸟文章的 A4 双语精读笔记，使用 4 号配色">
+Codex 可用 `$english-reading-notes` 点名，Claude Code 可用 `/english-reading-notes`。一次精读会得到可直接查看的双语 PNG。你可以指定 1–7 号样式，也可以让 AI 随机选。
 
-## 文件与运行条件
+## 怎么安装
 
-- `SKILL.md`：完整任务规则、配色和分析 JSON 格式。
-- `scripts/render_bec.py`：渲染脚本。
-- `assets/fonts/`：Outfit、思源黑体 Light、各自授权原文及来源说明。
-- `requirements.txt`：已验证的 Pillow 版本。
-- `examples/example.json`：可直接渲染的原创示例。
-- `agents/openai.yaml`：Skill 展示信息。
+### 让 AI 下载并使用
 
-需要 Python 3.10+。字体随包提供，无需安装到系统；脚本通过自身位置寻找字体，移动整个文件夹后仍可使用。依赖安装完成后，渲染脚本无需联网。
+把这段发给能访问 GitHub、读写文件并执行命令的 AI：
 
-## 安装依赖与试运行
+```text
+请从 https://github.com/Duiduiyuan/english-reading-notes 下载完整仓库。
+读取根目录的 SKILL.md，把 english-reading-notes 放到你使用的 Skills 目录。
+然后用这个技能精读我发给你的文章。
+```
 
-下载或解压后，在此文件夹内打开终端。以下命令将环境和输出放到相邻目录，保持 Skill 文件夹干净。
+只用一次时，可以请 AI 下载后直接按根目录的 [SKILL.md](SKILL.md) 处理当前文章。
 
-macOS / Linux：
+### 手动安装
+
+按你使用的工具选一组命令。
+
+```bash
+# Codex
+mkdir -p ~/.agents/skills
+git clone https://github.com/Duiduiyuan/english-reading-notes.git ~/.agents/skills/english-reading-notes
+
+# Claude Code
+mkdir -p ~/.claude/skills
+git clone https://github.com/Duiduiyuan/english-reading-notes.git ~/.claude/skills/english-reading-notes
+```
+
+也可以下载 ZIP，解压后将目录命名为 `english-reading-notes`，把包含 `SKILL.md` 的整个目录放进上面对应的 Skills 目录。 [下载完整 Skill ZIP](https://github.com/Duiduiyuan/english-reading-notes/archive/refs/heads/main.zip)
+
+[Codex 技能目录](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) · [Claude Code 技能目录](https://code.claude.com/docs/en/skills#choose-where-skills-load)
+
+## 7 套样式
+
+下面用同一段观鸟笔记展示七套配色。点图可放大。
+
+| 1 号 · 米白底 / 绿字 | 2 号 · 灰绿底 / 浅粉字 |
+| :---: | :---: |
+| [![1 号样式，米白底绿字](examples/styles/style-1.png)](examples/styles/style-1.png) | [![2 号样式，灰绿底浅粉字](examples/styles/style-2.png)](examples/styles/style-2.png) |
+| **3 号 · 深灰底 / 金黄字** | **4 号 · 暖米底 / 橙色标注** |
+| [![3 号样式，深灰底金黄字](examples/styles/style-3.png)](examples/styles/style-3.png) | [![4 号样式，暖米底橙色标注](examples/styles/style-4.png)](examples/styles/style-4.png) |
+| **5 号 · 白底 / 深青字 / 红色标注** | **6 号 · 白底 / 浅青字 / 玫红标注** |
+| [![5 号样式，白底深青字和红色标注](examples/styles/style-5.png)](examples/styles/style-5.png) | [![6 号样式，白底浅青字和玫红标注](examples/styles/style-6.png)](examples/styles/style-6.png) |
+| **7 号 · 白底 / 红字 / 蓝色标注** | |
+| [![7 号样式，白底红字和蓝色标注](examples/styles/style-7.png)](examples/styles/style-7.png) | |
+
+## English
+
+Give your AI an English article or screenshot. You’ll get the original passage with underlined expressions, short contextual notes, and a Simplified Chinese translation for each paragraph.
+
+To install, ask your AI to download the complete repository and load its root [SKILL.md](SKILL.md), or follow the Codex or Claude Code commands above. Say “Use english-reading-notes for this article with style 4” to get started. The gallery shows all seven styles.
+
+<details>
+<summary>本地运行依赖与字体授权 / Runtime and font licenses</summary>
+
+渲染需要 Python 3.10+ 和 Pillow。支持执行命令的 AI 可以按 [SKILL.md](SKILL.md) 准备依赖。需要手动准备时，在仓库目录中运行对应平台的命令。
+
+macOS / Linux
 
 ```bash
 python3 -m venv ../reading-notes-venv
 ../reading-notes-venv/bin/python -m pip install -r requirements.txt
-../reading-notes-venv/bin/python scripts/render_bec.py examples/example.json --output-dir ../reading-notes-example --style 4
 ```
 
-Windows PowerShell（已安装 Python Launcher）：
+Windows PowerShell
 
 ```powershell
 py -3 -m venv ..\reading-notes-venv
 ..\reading-notes-venv\Scripts\python.exe -m pip install -r requirements.txt
-..\reading-notes-venv\Scripts\python.exe scripts/render_bec.py examples/example.json --output-dir ..\reading-notes-example --style 4
 ```
 
-示例输出为 `reading-notes-example/reading-notes-example-01.png`，尺寸为 `2480 × 3508 px`，写入 300 DPI 元数据；打印时选择 A4、实际大小或 100%。将输入路径换为自己的分析 JSON、输出目录换为文章名称即可。指定样式使用 `--style 1` 至 `--style 7`。省略 `--style` 会从全部 7 套配色中随机选择一次。
+Outfit 和思源黑体随包提供，各自保留 SIL Open Font License 1.1 授权原文。 [字体来源与授权](assets/fonts/SOURCES.md)
 
-## 打印排版
-
-使用毫米和磅定义 A4 实际排版：四边页边距至少 12 毫米；英文 15 磅、行距 27 磅；注释 9 磅；译文 9 磅、行距 13 磅。译文保留完整内容，排完后留 8 磅再接下一段英文；全文下划线上缘与各自英文行的基线保持固定距离，默认约 3.37 磅。多行文本非末行两端对齐，末行左对齐。
-
-表格保留行列结构，单元格内英文下接译文，边框跟随译文色、英文保持正文色；样式 3 译文及表格边框使用 `#939393`。分析 JSON 中用 `table` 表示逐行单元格，每个单元格包含 `text`、`translation`；小标题可加 `keep_with_next: true`。完整格式和间距见 `SKILL.md`。
-
-## 在 AI 工具中使用
-
-将整个 `english-reading-notes` 文件夹安装到所用工具的 Skills 目录，保留相对目录结构。然后提供英文文本或文章图片，例如：
-
-> 使用 `$english-reading-notes` 精读这篇城市观鸟文章，选用 4 号配色，输出名称为“城市观鸟”。
-
-不要只上传 `SKILL.md`，脚本、字体和依赖清单也需要一并提供。
-
-## 字体授权
-
-两款字体各自采用 SIL Open Font License 1.1，版权声明和完整条款随包附于 `assets/fonts/`。来源、版本及文件校验值见 [SOURCES.md](assets/fonts/SOURCES.md)。再发布时保留字体及对应授权文件。
-
-字体授权仅覆盖字体文件，不替 Skill 说明和渲染脚本指定许可。
-
-## English
-
-Turn an English article or screenshot into printable A4 reading notes. Each paragraph has a Simplified Chinese translation. Underlined expressions receive short explanations that fit their context.
-
-Copy the entire `english-reading-notes` directory into your AI tool’s Skills directory. Provide the article text or screenshot and invoke `$english-reading-notes`. For example, “Use `$english-reading-notes` for this article with style 4.”
-
-The AI tool transcribes the source, translates it, and selects annotations. The Python renderer lays out the resulting JSON. Python 3.10+ and Pillow are required to render the bundled example using the macOS, Linux, or Windows commands above. The output is a 2480 × 3508 PNG at 300 DPI. Choose `--style 1` through `--style 7` to set the palette.
-
-The bundled fonts are distributed under their respective SIL Open Font License 1.1 terms. The copyright notices and license texts are included with the fonts. [Outfit license](assets/fonts/Outfit-OFL.txt) · [Source Han Sans SC license](assets/fonts/SourceHanSansSC-OFL.txt)
+</details>
